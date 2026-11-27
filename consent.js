@@ -63,6 +63,17 @@ async function decide(approve) {
     fail(error?.message ?? "לא התקבלה תשובה.");
     return;
   }
+  // Back only to Claude: a refused stranger gets no visit from this page.
+  if (!fromClaude(data.redirect_url)) {
+    $("done-text").textContent = approve ? "אושר." : "סירבת. אפשר לסגור את הדף.";
+    show("done");
+    try {
+      await db.auth.signOut({ scope: "local" });
+    } catch {
+      // Nothing to keep anyway.
+    }
+    return;
+  }
   $("done-text").textContent = approve ? "אושר. חוזרים ל-Claude…" : "סירבת. חוזרים…";
   show("done");
   await leave(data.redirect_url);

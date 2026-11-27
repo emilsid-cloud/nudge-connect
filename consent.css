@@ -53,3 +53,4 @@ button {
 }
 button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 button:disabled { opacity: 0.6; cursor: default; }
+.warn-text { color: var(--warn); }
