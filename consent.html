@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  Nudge: approving Claude's access (1.7.0, docs/plans/version-1.7.0.md).
+  Supabase Auth's OAuth 2.1 server sends the user here with an
+  authorization_id. The user signs in with Google, sees who asks, and approves
+  or refuses. Only Claude's own addresses can be approved: a client someone
+  else registered cannot get a yes here. Served by GitHub Pages; the key in it
+  is the public (publishable) one, as in the app.
+-->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy"
+  content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://cvghgajrstqioqbxyzlc.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Nudge: חיבור ל-Claude</title>
+<link rel="stylesheet" href="consent.css">
+</head>
+<body>
+<main>
+  <h1>Nudge</h1>
+  <div id="loading" class="card"><p>רגע…</p></div>
+
+  <div id="signin" class="card" hidden>
+    <h2>חיבור ל-Claude</h2>
+    <p>כדי לאשר ל-Claude גישה למשימות שלך, היכנס עם אותו חשבון Google של Nudge.</p>
+    <button id="google" class="primary">כניסה עם Google</button>
+  </div>
+
+  <div id="ask" class="card" hidden>
+    <h2><span id="client"></span> מבקש גישה ל-Nudge</h2>
+    <p>החשבון: <strong id="who" dir="ltr"></strong></p>
+    <p>אם תאשר, <span class="client-again"></span> יוכל:</p>
+    <ul>
+      <li>לקרוא את המשימות, ה-Inbox והקטגוריות שלך.</li>
+      <li>להוסיף משימות ופריטים ל-Inbox.</li>
+      <li>לשנות, לסמן כבוצעה, לדחות ולמחוק משימות. משימה שנמחקה עוברת לסל ואפשר לשחזר אותה.</li>
+    </ul>
+    <p class="small">אפשר לבטל את הגישה בכל רגע: ב-Nudge, הגדרות ← חיבור ל-Claude.</p>
+    <p class="small" dir="ltr">→ <span id="redirect"></span></p>
+    <div class="buttons">
+      <button id="approve" class="primary">אישור</button>
+      <button id="deny">לא עכשיו</button>
+    </div>
+  </div>
+
+  <div id="foreign" class="card warn" hidden>
+    <h2>הבקשה לא מגיעה מ-Claude</h2>
+    <p>מישהו ביקש גישה ל-Nudge שלך, אבל הכתובת שאליה הוא חוזר אינה של Claude:</p>
+    <p dir="ltr"><strong id="foreign-redirect"></strong></p>
+    <p>אם לא ביקשת את זה בעצמך, סרב.</p>
+    <div class="buttons"><button id="deny-foreign" class="primary">סירוב</button></div>
+  </div>
+
+  <div id="done" class="card" hidden><p id="done-text"></p></div>
+  <div id="error" class="card warn" hidden>
+    <h2>משהו לא הצליח</h2>
+    <p id="error-text"></p>
+    <p class="small">חזור ל-Claude ונסה להתחבר שוב.</p>
+  </div>
+</main>
+<script src="supabase-2.119.0.js"></script>
+<script src="consent.js"></script>
+</body>
+</html>
