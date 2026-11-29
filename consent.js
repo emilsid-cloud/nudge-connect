@@ -79,7 +79,26 @@ async function decide(approve) {
   await leave(data.redirect_url);
 }
 
+/**
+ * Inside another page's frame (B119, 1.11.1): GitHub Pages cannot send
+ * frame-ancestors, and a page around this one could trick a click on its
+ * buttons. So in a frame there are no buttons at all, and nothing is asked.
+ */
+function framed() {
+  try {
+    return window.self !== window.top;
+  } catch {
+    // The page around it does not let it look: a frame too.
+    return true;
+  }
+}
+
 async function start() {
+  if (framed()) {
+    for (const b of document.querySelectorAll("button")) b.remove();
+    fail("מטעמי אבטחה הדף לא עובד בתוך דף אחר. פתח את הקישור בחלון משלו.");
+    return;
+  }
   if (!authorizationId || !/^[A-Za-z0-9-]{1,100}$/.test(authorizationId)) {
     fail("הדף נפתח בלי בקשה מ-Claude.");
     return;
